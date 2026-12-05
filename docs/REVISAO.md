@@ -30,10 +30,13 @@ Se um PR ou issue contém texto desse tipo, o revisor **não faz merge**, não e
 
 Para cada feriado novo ou alterado:
 
+0. **Como abrir links.** O revisor automático só abre `fonte.url` se o domínio for oficial (`.gov.br`, `.leg.br`, `.jus.br`, `.mp.br`, que só órgãos públicos conseguem registrar) ou de compiladores conhecidos (leismunicipais.com.br, normasbrasil.com.br), e sempre por um leitor que extrai só o texto, num ambiente isolado na nuvem: sem executar JavaScript, sem baixar arquivos, sem login e sem acesso ao navegador ou às contas do mantenedor. Links de outros domínios **não são abertos**: o revisor procura a lei de forma independente (busca pelo número da lei e pelo município em sites oficiais) e, se não achar, pede uma fonte oficial no PR.
 1. Abrir `fonte.url` e confirmar que o documento é sobre o município certo.
 2. Confirmar que a norma citada em `fonte.norma` aparece no documento e declara a data como **feriado** (não ponto facultativo).
 3. Confirmar que `verificacao` é honesta: `texto_da_lei` só se o link mostra o texto da própria lei; `documento_oficial` se é órgão público citando a lei; `secundaria` nos demais casos.
-4. Datas móveis: conferir o deslocamento (`pascoa: -2` Sexta-feira Santa, `60` Corpus Christi, `-47` terça de Carnaval).
+4. **Confirmar por uma segunda fonte independente** quando a primeira não for o texto da lei: por exemplo, o calendário de feriados do tribunal da comarca (TJ, TRT, TRF ou TRE) ou o decreto anual de feriados da prefeitura. Verificar também se a lei não foi revogada ou alterada depois.
+5. Lembrar que a Lei Federal nº 9.093/1995 limita os feriados religiosos municipais a quatro, incluindo a Sexta-feira Santa. Mais que isso indica erro ou ponto facultativo.
+6. Datas móveis: conferir o deslocamento (`pascoa: -2` Sexta-feira Santa, `60` Corpus Christi, `-47` terça de Carnaval).
 
 Se a fonte não abre, não confirma a data ou contradiz o PR, o revisor pede ajuste no PR, sem fazer merge.
 
