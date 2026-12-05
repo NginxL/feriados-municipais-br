@@ -14,7 +14,7 @@ Tudo roda no GitHub Actions. Nenhum token fica no repositório depois da configu
 
 1. Crie uma conta em pypi.org e ative o 2FA.
 2. Em *Your account > Publishing > Add a new pending publisher*, preencha:
-   - PyPI project name: `feriados-municipais-br`
+   - PyPI project name: `feriados-municipais-brasil` (o nome `feriados-municipais-br` no PyPI pertence a outra pessoa; o import continua `feriados_municipais_br`)
    - Owner: `phsa7` · Repository: `feriados-municipais-br`
    - Workflow name: `publicar.yml` · Environment name: `pypi`
 3. Pronto. O primeiro release cria o projeto no PyPI.

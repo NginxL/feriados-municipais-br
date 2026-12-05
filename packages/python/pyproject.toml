@@ -3,7 +3,7 @@ requires = ["hatchling>=1.24"]
 build-backend = "hatchling.build"
 
 [project]
-name = "feriados-municipais-br"
+name = "feriados-municipais-brasil"
 version = "0.1.0"
 description = "Feriados municipais do Brasil por código IBGE, com a lei de cada feriado como fonte. Calcula feriados e dias úteis."
 readme = "README.md"
