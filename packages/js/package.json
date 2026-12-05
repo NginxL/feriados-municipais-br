@@ -1,0 +1,25 @@
+{
+  "name": "feriados-municipais-br",
+  "version": "0.1.0",
+  "description": "Feriados municipais do Brasil por código IBGE, com a lei de cada feriado como fonte. Calcula feriados e dias úteis.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./feriados.json": "./data/feriados.json"
+  },
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "files": ["index.js", "index.d.ts", "data/feriados.json"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": ["feriados", "feriados municipais", "dias úteis", "dias uteis", "brasil", "ibge", "holidays", "brazil", "business days"],
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/phsa7/feriados-municipais-br.git", "directory": "packages/js" },
+  "homepage": "https://github.com/phsa7/feriados-municipais-br#readme",
+  "bugs": "https://github.com/phsa7/feriados-municipais-br/issues"
+}

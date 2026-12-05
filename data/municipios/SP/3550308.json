@@ -1,0 +1,58 @@
+{
+  "$schema": "../../../schema/municipio.schema.json",
+  "ibge": 3550308,
+  "municipio": "São Paulo",
+  "uf": "SP",
+  "feriados": [
+    {
+      "nome": "Aniversário da Cidade de São Paulo",
+      "data": "01-25",
+      "fonte": {
+        "norma": "Lei Municipal nº 14.485, de 19 de julho de 2007, art. 10",
+        "url": "https://saopaulo.sp.leg.br/iah/fulltext/leis/L14485.pdf",
+        "verificacao": "texto_da_lei",
+        "consultado_em": "2026-12-05"
+      }
+    },
+    {
+      "nome": "Sexta-feira Santa",
+      "pascoa": -2,
+      "fonte": {
+        "norma": "Lei Municipal nº 14.485, de 19 de julho de 2007, art. 10",
+        "url": "https://saopaulo.sp.leg.br/iah/fulltext/leis/L14485.pdf",
+        "verificacao": "texto_da_lei",
+        "consultado_em": "2026-12-05"
+      }
+    },
+    {
+      "nome": "Corpus Christi",
+      "pascoa": 60,
+      "fonte": {
+        "norma": "Lei Municipal nº 14.485, de 19 de julho de 2007, art. 10",
+        "url": "https://saopaulo.sp.leg.br/iah/fulltext/leis/L14485.pdf",
+        "verificacao": "texto_da_lei",
+        "consultado_em": "2026-12-05"
+      }
+    },
+    {
+      "nome": "Finados",
+      "data": "11-02",
+      "fonte": {
+        "norma": "Lei Municipal nº 14.485, de 19 de julho de 2007, art. 10",
+        "url": "https://saopaulo.sp.leg.br/iah/fulltext/leis/L14485.pdf",
+        "verificacao": "texto_da_lei",
+        "consultado_em": "2026-12-05"
+      }
+    },
+    {
+      "nome": "Dia da Consciência Negra",
+      "data": "11-20",
+      "fonte": {
+        "norma": "Lei Municipal nº 14.485, de 19 de julho de 2007, arts. 9º e 10",
+        "url": "https://saopaulo.sp.leg.br/iah/fulltext/leis/L14485.pdf",
+        "verificacao": "texto_da_lei",
+        "consultado_em": "2026-12-05"
+      }
+    }
+  ]
+}

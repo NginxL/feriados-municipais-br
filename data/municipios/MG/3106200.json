@@ -1,0 +1,63 @@
+{
+  "$schema": "../../../schema/municipio.schema.json",
+  "ibge": 3106200,
+  "municipio": "Belo Horizonte",
+  "uf": "MG",
+  "feriados": [
+    {
+      "nome": "Sexta-feira Santa",
+      "pascoa": -2,
+      "fonte": {
+        "norma": "Lei Municipal nº 11.397, de 30 de agosto de 2022",
+        "url": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+        "verificacao": "documento_oficial",
+        "consultado_em": "2026-12-05",
+        "observacao": "Lei citada nos considerandos da Portaria Conjunta TJMG nº 1.798/2026"
+      }
+    },
+    {
+      "nome": "Corpus Christi",
+      "pascoa": 60,
+      "fonte": {
+        "norma": "Lei Municipal nº 11.397, de 30 de agosto de 2022",
+        "url": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+        "verificacao": "documento_oficial",
+        "consultado_em": "2026-12-05",
+        "observacao": "Lei citada nos considerandos da Portaria Conjunta TJMG nº 1.798/2026"
+      }
+    },
+    {
+      "nome": "Assunção de Nossa Senhora",
+      "data": "08-15",
+      "fonte": {
+        "norma": "Lei Municipal nº 11.397, de 30 de agosto de 2022",
+        "url": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+        "verificacao": "documento_oficial",
+        "consultado_em": "2026-12-05",
+        "observacao": "Lei citada nos considerandos da Portaria Conjunta TJMG nº 1.798/2026"
+      }
+    },
+    {
+      "nome": "Dia da Consciência Negra",
+      "data": "11-20",
+      "fonte": {
+        "norma": "Lei Municipal nº 11.397, de 30 de agosto de 2022",
+        "url": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+        "verificacao": "documento_oficial",
+        "consultado_em": "2026-12-05",
+        "observacao": "Lei citada nos considerandos da Portaria Conjunta TJMG nº 1.798/2026"
+      }
+    },
+    {
+      "nome": "Imaculada Conceição",
+      "data": "12-08",
+      "fonte": {
+        "norma": "Lei Municipal nº 11.397, de 30 de agosto de 2022",
+        "url": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+        "verificacao": "documento_oficial",
+        "consultado_em": "2026-12-05",
+        "observacao": "Lei citada nos considerandos da Portaria Conjunta TJMG nº 1.798/2026"
+      }
+    }
+  ]
+}

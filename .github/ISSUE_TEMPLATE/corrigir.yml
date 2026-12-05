@@ -1,0 +1,24 @@
+name: Corrigir feriado
+description: Algum feriado está errado, faltando ou foi revogado.
+title: "[Correção] NOME (UF)"
+labels: ["correção"]
+body:
+  - type: input
+    id: municipio
+    attributes:
+      label: Município e UF
+    validations:
+      required: true
+  - type: textarea
+    id: problema
+    attributes:
+      label: O que está errado?
+    validations:
+      required: true
+  - type: textarea
+    id: fonte
+    attributes:
+      label: Fonte
+      description: Lei ou documento oficial que mostra o correto.
+    validations:
+      required: true

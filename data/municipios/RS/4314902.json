@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schema/municipio.schema.json",
+  "ibge": 4314902,
+  "municipio": "Porto Alegre",
+  "uf": "RS",
+  "feriados": [
+    {
+      "nome": "Nossa Senhora dos Navegantes",
+      "data": "02-02",
+      "fonte": {
+        "norma": "Lei Municipal nº 3.033/1967",
+        "url": "https://www.trt4.jus.br/portais/documento-ato/1065334/Texto%20Compilado%20Portaria%208%20de%202025%20Calend%C3%A1rio%20Oficial.pdf",
+        "verificacao": "documento_oficial",
+        "consultado_em": "2026-12-05",
+        "observacao": "Lei citada no calendário oficial do TRT4 (Portaria nº 8/2025, texto compilado)"
+      }
+    },
+    {
+      "nome": "Corpus Christi",
+      "pascoa": 60,
+      "fonte": {
+        "norma": "Lei Municipal nº 3.033/1967",
+        "url": "https://www.trt4.jus.br/portais/documento-ato/1065334/Texto%20Compilado%20Portaria%208%20de%202025%20Calend%C3%A1rio%20Oficial.pdf",
+        "verificacao": "documento_oficial",
+        "consultado_em": "2026-12-05",
+        "observacao": "Lei citada no calendário oficial do TRT4 (Portaria nº 8/2025, texto compilado)"
+      }
+    }
+  ]
+}
