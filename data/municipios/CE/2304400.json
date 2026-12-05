@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../schema/municipio.schema.json",
+  "ibge": 2304400,
+  "municipio": "Fortaleza",
+  "uf": "CE",
+  "feriados": [
+    {
+      "nome": "Dia de São José",
+      "data": "03-19",
+      "fonte": {
+        "norma": "Lei Municipal nº 8.796/2003",
+        "url": "https://diariodonordeste.verdesmares.com.br/opiniao/colunistas/germano-ribeiro/dia-19-de-marco-e-feriado-ou-ponto-facultativo-entenda-a-regra-para-feriados-religiosos-1.3490281",
+        "verificacao": "secundaria",
+        "consultado_em": "2026-12-05",
+        "observacao": "Fonte secundária (imprensa). Falta link para o texto da lei ou documento oficial."
+      }
+    },
+    {
+      "nome": "Sexta-feira Santa",
+      "pascoa": -2,
+      "fonte": {
+        "norma": "Lei Municipal nº 8.796/2003",
+        "url": "https://diariodonordeste.verdesmares.com.br/opiniao/colunistas/germano-ribeiro/dia-19-de-marco-e-feriado-ou-ponto-facultativo-entenda-a-regra-para-feriados-religiosos-1.3490281",
+        "verificacao": "secundaria",
+        "consultado_em": "2026-12-05",
+        "observacao": "Fonte secundária (imprensa). Falta link para o texto da lei ou documento oficial."
+      }
+    },
+    {
+      "nome": "Corpus Christi",
+      "pascoa": 60,
+      "fonte": {
+        "norma": "Lei Municipal nº 8.796/2003",
+        "url": "https://diariodonordeste.verdesmares.com.br/opiniao/colunistas/germano-ribeiro/dia-19-de-marco-e-feriado-ou-ponto-facultativo-entenda-a-regra-para-feriados-religiosos-1.3490281",
+        "verificacao": "secundaria",
+        "consultado_em": "2026-12-05",
+        "observacao": "Fonte secundária (imprensa). Falta link para o texto da lei ou documento oficial."
+      }
+    },
+    {
+      "nome": "Nossa Senhora da Assunção",
+      "data": "08-15",
+      "fonte": {
+        "norma": "Lei Municipal nº 8.796/2003",
+        "url": "https://diariodonordeste.verdesmares.com.br/opiniao/colunistas/germano-ribeiro/dia-19-de-marco-e-feriado-ou-ponto-facultativo-entenda-a-regra-para-feriados-religiosos-1.3490281",
+        "verificacao": "secundaria",
+        "consultado_em": "2026-12-05",
+        "observacao": "Fonte secundária (imprensa). Falta link para o texto da lei ou documento oficial."
+      }
+    }
+  ]
+}

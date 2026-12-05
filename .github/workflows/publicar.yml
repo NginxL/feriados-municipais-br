@@ -1,0 +1,84 @@
+# Publica no npm e no PyPI quando um release vX.Y.Z é criado no GitHub.
+# Usa trusted publishing (OIDC): nenhum token fica guardado no repositório.
+# Configuração única, feita pelo dono das contas, descrita em PUBLICACAO.md.
+name: Publicar
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Conferir versões
+        if: github.event_name == 'release'
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          JS=$(node -p "require('./packages/js/package.json').version")
+          PY=$(grep -m1 '^version' packages/python/pyproject.toml | cut -d'"' -f2)
+          echo "tag=$TAG js=$JS py=$PY"
+          test "$TAG" = "$JS" && test "$TAG" = "$PY"
+      - run: node scripts/validar.mjs
+      - run: node scripts/build.mjs
+      - run: npm test
+        working-directory: packages/js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dados
+          path: |
+            packages/js/data/feriados.json
+            packages/python/src/feriados_municipais_br/data/feriados.json
+
+  npm:
+    needs: preparar
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dados
+          path: packages
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest
+      - run: npm publish --provenance --access public
+        working-directory: packages/js
+        env:
+          # Só usado na primeira publicação (ver PUBLICACAO.md). Depois, o npm usa OIDC.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  pypi:
+    needs: preparar
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dados
+          path: packages
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install build && python -m build packages/python
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: packages/python/dist/

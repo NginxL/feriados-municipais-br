@@ -1,0 +1,9 @@
+dist/
+node_modules/
+packages/js/data/
+packages/python/src/feriados_municipais_br/data/
+packages/python/dist/
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/

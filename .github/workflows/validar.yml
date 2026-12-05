@@ -1,0 +1,58 @@
+name: Validar
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  dados:
+    name: Dados (schema, IBGE e fontes)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validar arquivos de municípios
+        run: node scripts/validar.mjs
+      - name: Gerar base consolidada
+        run: node scripts/build.mjs
+
+  js:
+    name: Biblioteca JavaScript
+    needs: dados
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node scripts/build.mjs
+      - run: npm test
+        working-directory: packages/js
+
+  python:
+    name: Biblioteca Python
+    needs: dados
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: node scripts/build.mjs
+      - run: pip install pytest ./packages/python
+      - run: pytest packages/python/tests -q

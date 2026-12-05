@@ -1,0 +1,48 @@
+name: Adicionar cidade
+description: Informe os feriados municipais de uma cidade, com a lei que os institui.
+title: "[Cidade] NOME (UF)"
+labels: ["nova cidade", "good first issue"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado! Você também pode abrir o PR direto, seguindo o [guia de contribuição](https://github.com/phsa7/feriados-municipais-br/blob/main/CONTRIBUTING.md). Se preferir só mandar as informações, preencha abaixo que alguém transforma em PR.
+        **Só entram feriados com fonte**: o número da lei municipal e um link onde ela pode ser conferida.
+  - type: input
+    id: municipio
+    attributes:
+      label: Município e UF
+      placeholder: "Ex.: Campinas (SP)"
+    validations:
+      required: true
+  - type: input
+    id: ibge
+    attributes:
+      label: Código IBGE (7 dígitos), se souber
+      description: Está em data/ibge/municipios.csv.
+      placeholder: "3509502"
+  - type: textarea
+    id: feriados
+    attributes:
+      label: Feriados municipais
+      description: Um por linha, com data (ou "móvel") e nome.
+      placeholder: |
+        14/07 - Aniversário da cidade
+        08/12 - Nossa Senhora da Conceição
+        Móvel - Corpus Christi
+    validations:
+      required: true
+  - type: textarea
+    id: fontes
+    attributes:
+      label: Lei(s) e link(s)
+      description: Número da lei municipal e link para o texto (Câmara, Prefeitura, Diário Oficial, leismunicipais.com.br). Documentos oficiais que citam a lei, como calendários de tribunais, também servem.
+      placeholder: "Lei Municipal nº 1.234/1990 — https://..."
+    validations:
+      required: true
+  - type: checkboxes
+    id: quer-fazer-pr
+    attributes:
+      label: Quer abrir o PR você mesmo?
+      options:
+        - label: Sim, vou abrir o PR (podem me atribuir esta issue)

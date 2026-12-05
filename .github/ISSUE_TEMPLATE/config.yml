@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Como contribuir
+    url: https://github.com/phsa7/feriados-municipais-br/blob/main/CONTRIBUTING.md
+    about: Guia passo a passo para adicionar a sua cidade direto pelo navegador.

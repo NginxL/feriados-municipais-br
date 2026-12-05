@@ -1,0 +1,41 @@
+{
+  "$schema": "../../../schema/municipio.schema.json",
+  "ibge": 4106902,
+  "municipio": "Curitiba",
+  "uf": "PR",
+  "feriados": [
+    {
+      "nome": "Sexta-feira Santa",
+      "pascoa": -2,
+      "fonte": {
+        "norma": "Lei Municipal nº 3.015, de 24 de agosto de 1967",
+        "url": "https://www.gazetadopovo.com.br/curitiba/por-que-dia-8-de-setembro-e-feriado-em-curitiba/",
+        "verificacao": "secundaria",
+        "consultado_em": "2026-12-05",
+        "observacao": "Fonte secundária (imprensa) cita a lei de 24/08/1967 com Sexta-feira da Paixão, Corpus Christi e 8 de setembro."
+      }
+    },
+    {
+      "nome": "Corpus Christi",
+      "pascoa": 60,
+      "fonte": {
+        "norma": "Lei Municipal nº 3.015, de 24 de agosto de 1967",
+        "url": "https://mid.curitiba.pr.gov.br/2024/00429306.pdf",
+        "verificacao": "documento_oficial",
+        "consultado_em": "2026-12-05",
+        "observacao": "Lei citada nos considerandos de decreto municipal de calendário (2024)"
+      }
+    },
+    {
+      "nome": "Nossa Senhora da Luz dos Pinhais",
+      "data": "09-08",
+      "fonte": {
+        "norma": "Lei Municipal nº 3.015, de 24 de agosto de 1967",
+        "url": "https://mid.curitiba.pr.gov.br/2024/00429306.pdf",
+        "verificacao": "documento_oficial",
+        "consultado_em": "2026-12-05",
+        "observacao": "Lei citada nos considerandos de decreto municipal de calendário (2024)"
+      }
+    }
+  ]
+}
