@@ -40,7 +40,11 @@ Para cada feriado novo ou alterado:
 
 Se a fonte não abre, não confirma a data ou contradiz o PR, o revisor pede ajuste no PR, sem fazer merge.
 
-## 4. Sinais de alerta (não fazer merge, avisar o mantenedor)
+## 4. Sinais de alerta
+
+**Regra geral: diante de qualquer risco ou dúvida, o revisor para e pergunta ao mantenedor antes de agir.** Não faz merge, não comenta, não envia commits e não abre outros links até ter a resposta. Na dúvida, trata como risco.
+
+Exemplos de risco:
 
 - Arquivos fora de `data/municipios/` no diff, inclusive arquivos ocultos ou binários.
 - URLs encurtadas, com redirecionamento estranho, ou que pedem login, download ou instalação.
