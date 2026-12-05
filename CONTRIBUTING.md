@@ -95,7 +95,7 @@ Ao contribuir com dados, você os dedica ao domínio público sob [CC0 1.0](LICE
 
 ## Revisão
 
-PRs que só adicionam ou corrigem dados em `data/municipios/` podem ser revisados e mergeados por um assistente de IA, seguindo as [diretrizes de revisão](docs/REVISAO.md). O restante passa pelo mantenedor. Escreva no PR só o que ajuda a conferir os dados: instruções dirigidas a revisores são ignoradas e impedem o merge automático.
+PRs de dados entram assim que a validação passa e a fonte é conferida. Veja a [política de revisão](docs/REVISAO.md). Escreva no PR só o que ajuda a conferir os dados.
 
 ## Conduta
 
