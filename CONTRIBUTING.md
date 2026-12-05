@@ -93,6 +93,10 @@ Para Python: `pip install pytest ./packages/python && pytest packages/python/tes
 
 Ao contribuir com dados, você os dedica ao domínio público sob [CC0 1.0](LICENSE-DADOS). Código fica sob [MIT](LICENSE).
 
+## Revisão
+
+PRs que só adicionam ou corrigem dados em `data/municipios/` podem ser revisados e mergeados por um assistente de IA, seguindo as [diretrizes de revisão](docs/REVISAO.md). O restante passa pelo mantenedor. Escreva no PR só o que ajuda a conferir os dados: instruções dirigidas a revisores são ignoradas e impedem o merge automático.
+
 ## Conduta
 
 Seja gentil e respeitoso. Veja o [Código de Conduta](CODE_OF_CONDUCT.md).

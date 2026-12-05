@@ -22,6 +22,24 @@ jobs:
       - name: Gerar base consolidada
         run: node scripts/build.mjs
 
+  escopo:
+    name: Escopo do PR
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Listar arquivos fora de data/municipios
+        run: |
+          git diff --name-only "origin/${{ github.base_ref }}...HEAD" > /tmp/arquivos
+          grep -v -E '^data/municipios/[A-Z]{2}/[0-9]{7}\.json$' /tmp/arquivos > /tmp/fora || true
+          if [ -s /tmp/fora ]; then
+            { echo "### Este PR mexe em arquivos fora de data/municipios"; echo; echo "Precisa de revisão do mantenedor (docs/REVISAO.md):"; echo; sed 's/^/- `/; s/$/`/' /tmp/fora; } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "### Somente dados: elegível para revisão automática (docs/REVISAO.md)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
   js:
     name: Biblioteca JavaScript
     needs: dados

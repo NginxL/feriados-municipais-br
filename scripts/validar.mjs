@@ -11,6 +11,15 @@ const CHAVES_FONTE = new Set(['norma', 'url', 'verificacao', 'consultado_em', 'o
 const VERIFICACOES = new Set(['texto_da_lei', 'documento_oficial', 'secundaria']);
 const DIAS_NO_MES = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
+// Campos de texto curtos e sem marcação: reduz espaço para conteúdo dirigido a revisores (ver docs/REVISAO.md).
+const LIMITES = { nome: 120, municipio: 80, norma: 300, observacao: 500 };
+const PROIBIDOS = /[<>`\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff]/;
+function texto(valor, campo, onde, erro) {
+  if (typeof valor !== 'string') return;
+  if (valor.length > LIMITES[campo]) erro(`${onde}: "${campo}" tem ${valor.length} caracteres (máximo ${LIMITES[campo]})`);
+  if (PROIBIDOS.test(valor)) erro(`${onde}: "${campo}" contém caracteres não permitidos (quebra de linha, <, >, crase ou caracteres invisíveis)`);
+}
+
 function extras(obj, permitidas, onde, erro) {
   for (const k of Object.keys(obj)) if (!permitidas.has(k)) erro(`${onde}: campo desconhecido "${k}"`);
 }
@@ -24,6 +33,7 @@ for (const { uf, nome, caminho } of arquivos) {
   try { doc = JSON.parse(readFileSync(caminho, 'utf8')); } catch (e) { erro(`JSON inválido (${e.message})`); continue; }
   if (typeof doc !== 'object' || doc === null || Array.isArray(doc)) { erro('o arquivo deve conter um objeto'); continue; }
   extras(doc, CHAVES_MUNICIPIO, 'raiz', erro);
+  texto(doc.municipio, 'municipio', 'raiz', erro);
 
   const codigo = Number(nome.slice(0, 7));
   if (doc.ibge !== codigo) erro(`"ibge" (${doc.ibge}) deve ser igual ao nome do arquivo (${codigo})`);
@@ -41,6 +51,7 @@ for (const { uf, nome, caminho } of arquivos) {
     const onde = `feriados[${i}]${f && f.nome ? ` (${f.nome})` : ''}`;
     if (typeof f !== 'object' || f === null) return erro(`${onde}: deve ser um objeto`);
     extras(f, CHAVES_FERIADO, onde, erro);
+    texto(f.nome, 'nome', onde, erro);
     if (typeof f.nome !== 'string' || f.nome.trim().length < 3) erro(`${onde}: "nome" é obrigatório`);
     const temData = 'data' in f, temPascoa = 'pascoa' in f;
     if (temData === temPascoa) erro(`${onde}: informe exatamente um entre "data" (MM-DD) e "pascoa" (dias em relação à Páscoa)`);
@@ -58,6 +69,9 @@ for (const { uf, nome, caminho } of arquivos) {
     const fonte = f.fonte;
     if (typeof fonte !== 'object' || fonte === null) return erro(`${onde}: "fonte" é obrigatória (norma, url, verificacao, consultado_em)`);
     extras(fonte, CHAVES_FONTE, `${onde}.fonte`, erro);
+    texto(fonte.norma, 'norma', `${onde}.fonte`, erro);
+    texto(fonte.observacao, 'observacao', `${onde}.fonte`, erro);
+    if (typeof fonte.url === 'string' && (fonte.url.length > 500 || /\s/.test(fonte.url))) erro(`${onde}: "fonte.url" muito longa ou com espaços`);
     if (typeof fonte.norma !== 'string' || fonte.norma.trim().length < 5) erro(`${onde}: "fonte.norma" deve citar a lei, ex.: "Lei Municipal nº 1.234, de 1º de janeiro de 2000"`);
     try {
       const u = new URL(fonte.url);
