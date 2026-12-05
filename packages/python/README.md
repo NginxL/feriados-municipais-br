@@ -38,7 +38,7 @@ somarDiasUteis('2026-06-03', 1, 3550308);            // '2026-06-05'
 ### Python
 
 ```bash
-pip install feriados-municipais-br
+pip install feriados-municipais-brasil
 ```
 
 ```python
