@@ -13,7 +13,10 @@ const DIAS_NO_MES = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
 // Campos de texto curtos e sem marcação: reduz espaço para conteúdo dirigido a revisores (ver docs/REVISAO.md).
 const LIMITES = { nome: 120, municipio: 80, norma: 300, observacao: 500 };
-const PROIBIDOS = /[<>`\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff]/;
+const PROIBIDOS = /[<>`\u0000-\u001f\u007f-\u009f\u00ad\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff\u{E0000}-\u{E007F}]/u;
+// Domínios de fontes conhecidas; outros geram aviso (não erro) para conferência manual.
+const DOMINIOS_CONHECIDOS = /(\.gov\.br|\.leg\.br|\.jus\.br|\.mp\.br|\.def\.br|(^|\.)leismunicipais\.com\.br|(^|\.)normasbrasil\.com\.br)$/;
+const avisos = [];
 function texto(valor, campo, onde, erro) {
   if (typeof valor !== 'string') return;
   if (valor.length > LIMITES[campo]) erro(`${onde}: "${campo}" tem ${valor.length} caracteres (máximo ${LIMITES[campo]})`);
@@ -72,6 +75,10 @@ for (const { uf, nome, caminho } of arquivos) {
     texto(fonte.norma, 'norma', `${onde}.fonte`, erro);
     texto(fonte.observacao, 'observacao', `${onde}.fonte`, erro);
     if (typeof fonte.url === 'string' && (fonte.url.length > 500 || /\s/.test(fonte.url))) erro(`${onde}: "fonte.url" muito longa ou com espaços`);
+    try {
+      const host = new URL(fonte.url).hostname;
+      if (!DOMINIOS_CONHECIDOS.test(host)) avisos.push(`${rel}: ${onde}: fonte em domínio não oficial (${host}); confira com atenção`);
+    } catch {}
     if (typeof fonte.norma !== 'string' || fonte.norma.trim().length < 5) erro(`${onde}: "fonte.norma" deve citar a lei, ex.: "Lei Municipal nº 1.234, de 1º de janeiro de 2000"`);
     try {
       const u = new URL(fonte.url);
@@ -82,6 +89,9 @@ for (const { uf, nome, caminho } of arquivos) {
     if ('observacao' in fonte && typeof fonte.observacao !== 'string') erro(`${onde}: "fonte.observacao" deve ser texto`);
   });
 }
+
+for (const a of avisos) console.warn(`Aviso: ${a}`);
+if (process.env.GITHUB_ACTIONS) for (const a of avisos) console.log(`::warning::${a}`);
 
 if (erros.length) {
   console.error(`Encontrei ${erros.length} problema(s):\n`);

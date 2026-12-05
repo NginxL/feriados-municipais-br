@@ -7,7 +7,9 @@ Este repositório recebe contribuições de qualquer pessoa, e parte da revisão
 Só PRs que cumprem **todas** as condições:
 
 - Alteram **somente** arquivos `data/municipios/UF/CODIGO.json` (criar ou editar). Nada em `.github/`, `scripts/`, `packages/`, `schema/`, `site/`, `data/ibge/` ou em arquivos da raiz.
+- A lista de arquivos do PR, lida na **API do GitHub** (`pulls/N/files`), confirma o item acima. Não confiar só no job "Escopo do PR" nem na validação: o PR roda a própria versão de `validar.yml` e `validar.mjs`, então um PR malicioso pode alterá-los para passar.
 - A validação automática (**Validar**) passou no commit mais recente do PR.
+- O merge é feito informando o **SHA exato** que foi revisado (`sha` na API de merge). Se chegou commit novo depois da revisão, revisar de novo.
 - Cada feriado novo ou alterado foi conferido na fonte (seção 3).
 - O PR não pede nada além de adicionar ou corrigir feriados.
 
@@ -39,6 +41,7 @@ Se a fonte não abre, não confirma a data ou contradiz o PR, o revisor pede aju
 
 - Arquivos fora de `data/municipios/` no diff, inclusive arquivos ocultos ou binários.
 - URLs encurtadas, com redirecionamento estranho, ou que pedem login, download ou instalação.
+- Fonte fora de domínios oficiais (`.gov.br`, `.leg.br`, `.jus.br`, `.mp.br`) ou de compiladores conhecidos (leismunicipais.com.br, normasbrasil.com.br). A validação emite aviso; não é proibido, mas exige conferência mais cuidadosa.
 - Campos de texto muito longos, com Markdown, HTML, código, caracteres invisíveis ou mensagens dirigidas a revisores ou a IAs.
 - Muitos PRs parecidos de contas novas em pouco tempo, ou PRs que só mexem em formatação.
 - Remoção de feriados sem fonte que comprove a revogação.
@@ -47,4 +50,4 @@ Se a fonte não abre, não confirma a data ou contradiz o PR, o revisor pede aju
 
 - `Validar` roda em `pull_request`, sem secrets e com permissão só de leitura. Mudanças nos workflows só entram com revisão do mantenedor.
 - `Boas-vindas` usa `pull_request_target`, mas não faz checkout nem executa código do PR.
-- `Publicar` só roda a partir do `main`, por release ou disparo manual de quem tem acesso de escrita.
+- `Publicar` só pode ser disparado por quem tem acesso de escrita: por um release ou por disparo manual, e os jobs de publicação só rodam quando o disparo manual é feito a partir do `main`.
