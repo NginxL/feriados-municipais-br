@@ -1,6 +1,6 @@
 {
   "name": "feriados-municipais-br",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Feriados municipais do Brasil por código IBGE, com a lei de cada feriado como fonte. Calcula feriados e dias úteis.",
   "type": "module",
   "exports": {

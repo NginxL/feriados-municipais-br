@@ -51,9 +51,9 @@ dias_uteis("2026-01-01", "2026-01-31", 3550308)      # 21
 
 ### Dados puros
 
-- Um arquivo por município em [`data/municipios/UF/CODIGO_IBGE.json`](data/municipios).
+- Um arquivo por estado em `data/estados/UF.json` e um por município em [`data/municipios/UF/CODIGO_IBGE.json`](data/municipios).
 - Tudo junto em um JSON: `feriados.json`, publicado no GitHub Pages e dentro do pacote npm (servido por CDNs como jsDelivr).
-- API estática: `/api/v1/municipios.json` (índice) e `/api/v1/municipios/{ibge}.json`.
+- API estática: `/api/v1/municipios.json` (índice), `/api/v1/municipios/{ibge}.json` e `/api/v1/estados/{UF}.json`.
 
 Formato de cada feriado:
 
@@ -75,7 +75,7 @@ Feriados fixos usam `data` (`MM-DD`); móveis usam `pascoa` (dias em relação a
 ## O que entra e o que não entra
 
 - Entram feriados municipais definidos em lei, inclusive a Sexta-feira Santa quando a lei municipal a declara (Lei Federal nº 9.093/1995).
-- As bibliotecas somam os feriados **nacionais**. Feriados **estaduais** ainda não estão incluídos (é o próximo passo, e contribuições são bem-vindas).
+- As bibliotecas somam feriados **nacionais**, **estaduais** e **municipais**. Os estaduais estão sendo cadastrados UF por UF: veja quais já existem com `estadosDisponiveis()` e ajude com o seu estado.
 - Pontos facultativos não entram.
 
 ## Contribuir

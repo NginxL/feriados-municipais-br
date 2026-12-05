@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  pascoa, feriados, feriadosMunicipais, feriadosNacionais, ehFeriado, ehDiaUtil, diasUteis, somarDiasUteis, municipio, municipiosDisponiveis,
+  pascoa, feriados, feriadosEstaduais, estadosDisponiveis, feriadosMunicipais, feriadosNacionais, ehFeriado, ehDiaUtil, diasUteis, somarDiasUteis, municipio, municipiosDisponiveis,
 } from '../index.js';
 
 const SAO_PAULO = 3550308;
@@ -52,4 +52,15 @@ test('município sem dados', () => {
   assert.equal(municipio(1100205), null);
   assert.throws(() => feriados(1100205, 2026), /Ainda não temos dados/);
   assert.ok(municipiosDisponiveis().length >= 1);
+});
+
+test('feriados estaduais entram no cálculo', () => {
+  assert.ok(estadosDisponiveis().includes('SP'));
+  assert.deepEqual(feriadosEstaduais('SP', 2026).map((f) => f.data), ['2026-07-09']);
+  const f = feriados(SAO_PAULO, 2026).find((x) => x.data === '2026-07-09');
+  assert.equal(f.esfera, 'estadual');
+  assert.equal(ehDiaUtil('2026-07-09', SAO_PAULO), false);
+  // Manaus (AM) ainda sem dados estaduais: não quebra
+  assert.ok(feriados(1302603, 2026).length > 0);
+  assert.throws(() => feriadosEstaduais('AM', 2026), /Ainda não temos/);
 });

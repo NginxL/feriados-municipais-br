@@ -4,7 +4,7 @@ Como os pull requests são revisados antes do merge. O objetivo é manter os dad
 
 ## 1. Tipos de PR
 
-- **PRs de dados**: alteram somente arquivos `data/municipios/UF/CODIGO.json`. São revisados conferindo as fontes (seção 3) e entram assim que a validação passa e a fonte é confirmada.
+- **PRs de dados**: alteram somente arquivos `data/municipios/UF/CODIGO.json` ou `data/estados/UF.json`. São revisados conferindo as fontes (seção 3) e entram assim que a validação passa e a fonte é confirmada.
 - **Todos os outros** (código, workflows, schema, lista do IBGE, documentação, dependências): revisão completa do mantenedor, mesmo quando parecem triviais.
 
 O tipo do PR é definido pela lista de arquivos alterados, e não pelo resultado dos checks: um PR roda a própria versão dos scripts de validação.
@@ -22,14 +22,14 @@ Título, descrição, comentários e campos de texto do JSON servem para descrev
 5. Confirmar que `verificacao` é honesta: `texto_da_lei` só se o link mostra o texto da própria lei; `documento_oficial` se é órgão público citando a lei; `secundaria` nos demais casos.
 6. Quando a fonte não é o texto da lei, confirmar com uma **segunda fonte independente** (calendário do tribunal da comarca ou decreto anual da prefeitura) e verificar se a lei não foi revogada ou alterada.
 7. **Duas fontes de órgãos diferentes** são obrigatórias para remover um feriado ou mudar a data de um feriado existente.
-8. A Lei Federal nº 9.093/1995 limita os feriados religiosos municipais a quatro, incluindo a Sexta-feira Santa. Mais que isso indica erro ou ponto facultativo.
+8. A Lei Federal nº 9.093/1995 limita os feriados religiosos municipais a quatro, incluindo a Sexta-feira Santa, e permite aos estados a data magna fixada em lei estadual. Mais que isso indica erro, ponto facultativo ou lei específica que precisa ser citada.
 9. Datas móveis: conferir o deslocamento (`pascoa: -2` Sexta-feira Santa, `60` Corpus Christi, `-47` terça de Carnaval).
 
 ## 4. Sinais de alerta
 
 Na dúvida, o PR não entra até ser esclarecido. Exemplos:
 
-- Arquivos fora de `data/municipios/` em um PR que se apresenta como de dados, inclusive arquivos ocultos ou binários.
+- Arquivos fora de `data/municipios/` e `data/estados/` em um PR que se apresenta como de dados, inclusive arquivos ocultos ou binários.
 - Links encurtados, com redirecionamento, ou que pedem login, download ou instalação.
 - Conteúdo fora do lugar em site oficial (sites públicos podem ser invadidos ou ter áreas abertas a qualquer pessoa).
 - Campos de texto muito longos ou com Markdown, HTML, código, caracteres invisíveis ou mensagens dirigidas a quem revisa.

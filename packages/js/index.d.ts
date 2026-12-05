@@ -13,7 +13,7 @@ export interface Feriado {
   /** AAAA-MM-DD */
   data: string;
   nome: string;
-  esfera: 'nacional' | 'municipal';
+  esfera: 'nacional' | 'estadual' | 'municipal';
   fonte: Fonte;
 }
 
@@ -37,6 +37,8 @@ export function pascoa(ano: number): string;
 export function municipio(ibge: number | string): Municipio | null;
 export function municipiosDisponiveis(): Array<Pick<Municipio, 'ibge' | 'municipio' | 'uf'>>;
 export function feriadosNacionais(ano: number): Feriado[];
+export function estadosDisponiveis(): string[];
+export function feriadosEstaduais(uf: string, ano: number): Feriado[];
 export function feriadosMunicipais(ibge: number | string, ano: number): Feriado[];
 export function feriados(ibge: number | string, ano: number): Feriado[];
 export function ehFeriado(data: DataEntrada, ibge: number | string): boolean;
