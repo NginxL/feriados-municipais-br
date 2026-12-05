@@ -12,7 +12,7 @@ Este projeto resolve isso de um jeito verificável: **nenhum feriado entra sem a
 
 ## Cobertura
 
-Começamos pelas capitais. Veja quais já estão prontas e quais faltam em **[FALTANTES.md](https://github.com/phsa7/feriados-municipais-br/blob/main/FALTANTES.md)**. A sua cidade está faltando? [Adicione em 5 passos](https://github.com/phsa7/feriados-municipais-br/blob/main/CONTRIBUTING.md), direto pelo navegador.
+Começamos pelas capitais. Veja quais já estão prontas e quais faltam na **[lista de municípios que faltam](https://phsa7.github.io/feriados-municipais-br/faltantes/)**. A sua cidade está faltando? [Adicione em 5 passos](https://github.com/phsa7/feriados-municipais-br/blob/main/CONTRIBUTING.md), direto pelo navegador.
 
 ## Usar
 

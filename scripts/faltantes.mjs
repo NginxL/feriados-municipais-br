@@ -1,8 +1,11 @@
-// Gera FALTANTES.md: capitais e contagem por UF de municípios ainda sem dados.
-import { writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+// Gera a lista de municípios que ainda faltam: capitais e cobertura por UF.
+// Uso: node scripts/faltantes.mjs [saida.html]   (padrão: dist/faltantes/index.html)
+// Publicado no GitHub Pages pelo workflow "API estática"; não é commitado no main.
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { ROOT, lerMunicipiosIbge, listarArquivos } from './lib.mjs';
 
+const saida = process.argv[2] ?? join(ROOT, 'dist', 'faltantes', 'index.html');
 const ibge = lerMunicipiosIbge();
 const feitos = new Set(listarArquivos().map((a) => Number(a.nome.slice(0, 7))));
 const todos = [...ibge.values()];
@@ -13,22 +16,32 @@ for (const m of todos) {
   porUf[m.uf].total++;
   if (feitos.has(m.codigo)) porUf[m.uf].feitos++;
 }
-const issue = (m) => `https://github.com/phsa7/feriados-municipais-br/issues/new?template=adicionar-cidade.yml&title=${encodeURIComponent(`[Cidade] ${m.nome} (${m.uf})`)}`;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const REPO = 'https://github.com/phsa7/feriados-municipais-br';
+const issues = `${REPO}/issues?q=is%3Aissue+is%3Aopen+label%3A%22nova+cidade%22`;
+const pct = (a, b) => ((a / b) * 100).toFixed(1);
 
-let md = `# Municípios que ainda faltam\n\n`;
-md += `> Arquivo gerado automaticamente por \`node scripts/faltantes.mjs\`. Não edite à mão.\n\n`;
-md += `Cobertura: **${feitos.size} de ${todos.length}** municípios (${((feitos.size / todos.length) * 100).toFixed(2)}%).\n\n`;
-md += `Quer ajudar? Escolha uma cidade, de preferência a sua, e siga o [guia de contribuição](CONTRIBUTING.md). `;
-md += `Qualquer município do Brasil é bem-vindo, não só os listados abaixo.\n\n`;
-md += `## Capitais\n\n| UF | Capital | Código IBGE | Situação |\n|---|---|---|---|\n`;
+let html = `<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Municípios que ainda faltam · Feriados municipais do Brasil</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1f2328}
+table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border-bottom:1px solid #d0d7de;padding:.35rem .5rem;text-align:left}a{color:#0b5cad}</style>
+</head><body>
+<h1>Municípios que ainda faltam</h1>
+<p>Cobertura: <strong>${feitos.size} de ${todos.length}</strong> municípios (${pct(feitos.size, todos.length)}%).</p>
+<p>Quer ajudar? Escolha uma cidade, de preferência a sua, e siga o <a href="${REPO}/blob/main/CONTRIBUTING.md">guia de contribuição</a>. Veja também as <a href="${issues}">issues abertas por cidade</a>. Qualquer município do Brasil é bem-vindo.</p>
+<h2>Capitais</h2>
+<table><tr><th>UF</th><th>Capital</th><th>Código IBGE</th><th>Situação</th></tr>
+`;
 for (const m of capitais) {
-  md += `| ${m.uf} | ${m.nome} | ${m.codigo} | ${feitos.has(m.codigo) ? '✅ feito' : `[adicionar](${issue(m)})`} |\n`;
+  html += `<tr><td>${m.uf}</td><td>${esc(m.nome)}</td><td>${m.codigo}</td><td>${feitos.has(m.codigo) ? '✅ feito' : 'falta'}</td></tr>\n`;
 }
-md += `\n## Por estado\n\n| UF | Com dados | Total | Cobertura |\n|---|---|---|---|\n`;
+html += `</table>\n<h2>Por estado</h2>\n<table><tr><th>UF</th><th>Com dados</th><th>Total</th><th>Cobertura</th></tr>\n`;
 for (const uf of Object.keys(porUf).sort()) {
   const { total, feitos: f } = porUf[uf];
-  md += `| ${uf} | ${f} | ${total} | ${((f / total) * 100).toFixed(1)}% |\n`;
+  html += `<tr><td>${uf}</td><td>${f}</td><td>${total}</td><td>${pct(f, total)}%</td></tr>\n`;
 }
-md += `\nA lista completa de municípios e códigos IBGE está em [data/ibge/municipios.csv](data/ibge/municipios.csv).\n`;
-writeFileSync(join(ROOT, 'FALTANTES.md'), md);
-console.log(`FALTANTES.md: ${feitos.size}/${todos.length}`);
+html += `</table>\n<p>Lista completa de municípios e códigos IBGE: <a href="${REPO}/blob/main/data/ibge/municipios.csv">data/ibge/municipios.csv</a>.</p>\n</body></html>\n`;
+mkdirSync(dirname(saida), { recursive: true });
+writeFileSync(saida, html);
+console.log(`Faltantes: ${feitos.size}/${todos.length} -> ${saida}`);
