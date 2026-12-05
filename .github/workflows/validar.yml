@@ -37,7 +37,7 @@ jobs:
           if [ -s /tmp/fora ]; then
             { echo "### Este PR mexe em arquivos fora de data/municipios"; echo; echo "Precisa de revisão do mantenedor (docs/REVISAO.md):"; echo; sed 's/^/- `/; s/$/`/' /tmp/fora; } >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "### Somente dados: elegível para revisão automática (docs/REVISAO.md)" >> "$GITHUB_STEP_SUMMARY"
+            echo "### PR de dados: só altera data/municipios (docs/REVISAO.md)" >> "$GITHUB_STEP_SUMMARY"
           fi
 
   js:

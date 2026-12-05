@@ -11,7 +11,7 @@ const CHAVES_FONTE = new Set(['norma', 'url', 'verificacao', 'consultado_em', 'o
 const VERIFICACOES = new Set(['texto_da_lei', 'documento_oficial', 'secundaria']);
 const DIAS_NO_MES = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
-// Campos de texto curtos e sem marcação: reduz espaço para conteúdo dirigido a revisores (ver docs/REVISAO.md).
+// Campos de texto curtos e sem marcação, para evitar conteúdo escondido (ver docs/REVISAO.md).
 const LIMITES = { nome: 120, municipio: 80, norma: 300, observacao: 500 };
 const PROIBIDOS = /[<>`\u0000-\u001f\u007f-\u009f\u00ad\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff\u{E0000}-\u{E007F}]/u;
 const avisos = [];
@@ -73,7 +73,7 @@ for (const { uf, nome, caminho } of arquivos) {
     texto(fonte.norma, 'norma', `${onde}.fonte`, erro);
     texto(fonte.observacao, 'observacao', `${onde}.fonte`, erro);
     if (problemasUrl(fonte.url).length === 0 && !dominioPermitido(fonte.url)) {
-      avisos.push(`${rel}: ${onde}: fonte em domínio fora da lista permitida (${new URL(fonte.url).hostname}); o revisor não abre este link e procura a lei em site oficial`);
+      avisos.push(`${rel}: ${onde}: fonte em domínio fora da lista permitida (${new URL(fonte.url).hostname}); confira a lei em site oficial`);
     }
     if (typeof fonte.norma !== 'string' || fonte.norma.trim().length < 5) erro(`${onde}: "fonte.norma" deve citar a lei, ex.: "Lei Municipal nº 1.234, de 1º de janeiro de 2000"`);
     for (const problema of problemasUrl(fonte.url)) erro(`${onde}: "fonte.url" ${problema}`);
