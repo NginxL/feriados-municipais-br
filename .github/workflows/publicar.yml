@@ -1,4 +1,5 @@
-# Publica no npm e no PyPI quando um release vX.Y.Z é criado no GitHub.
+# Publica no npm e no PyPI quando um release vX.Y.Z é criado no GitHub,
+# ou quando o workflow é disparado manualmente (aí ele também cria o release vX.Y.Z).
 # Usa trusted publishing (OIDC): nenhum token fica guardado no repositório.
 # Configuração única, feita pelo dono das contas, descrita em PUBLICACAO.md.
 name: Publicar
@@ -20,13 +21,12 @@ jobs:
         with:
           node-version: 22
       - name: Conferir versões
-        if: github.event_name == 'release'
         run: |
-          TAG="${GITHUB_REF_NAME#v}"
           JS=$(node -p "require('./packages/js/package.json').version")
           PY=$(grep -m1 '^version' packages/python/pyproject.toml | cut -d'"' -f2)
-          echo "tag=$TAG js=$JS py=$PY"
-          test "$TAG" = "$JS" && test "$TAG" = "$PY"
+          echo "js=$JS py=$PY"
+          test "$JS" = "$PY"
+          if [ "$GITHUB_EVENT_NAME" = "release" ]; then test "${GITHUB_REF_NAME#v}" = "$JS"; fi
       - run: node scripts/validar.mjs
       - run: node scripts/build.mjs
       - run: npm test
@@ -40,6 +40,8 @@ jobs:
 
   npm:
     needs: preparar
+    # Só publica a partir de um release ou de disparo manual no main.
+    if: github.event_name == 'release' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: npm
     permissions:
@@ -64,6 +66,8 @@ jobs:
 
   pypi:
     needs: preparar
+    # Só publica a partir de um release ou de disparo manual no main.
+    if: github.event_name == 'release' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: pypi
     permissions:
@@ -82,3 +86,20 @@ jobs:
       - uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: packages/python/dist/
+
+  release:
+    # No disparo manual, cria a tag e o release no GitHub depois de publicar.
+    # Eventos criados com GITHUB_TOKEN não disparam este workflow de novo.
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: [npm, pypi]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Criar release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(node -p "require('./packages/js/package.json').version")
+          gh release create "v$V" --target "$GITHUB_SHA" --title "v$V" --generate-notes

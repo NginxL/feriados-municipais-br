@@ -5,7 +5,7 @@ Tudo roda no GitHub Actions. Nenhum token fica no repositório depois da configu
 ## Lançar uma versão
 
 1. Atualize `version` em `packages/js/package.json` e `packages/python/pyproject.toml` (as duas iguais).
-2. Crie um release no GitHub com a tag `vX.Y.Z` (ex.: `v0.1.0`).
+2. Crie um release no GitHub com a tag `vX.Y.Z`, **ou** dispare o workflow **Publicar** manualmente em *Actions* (ele cria o release sozinho).
 3. O workflow **Publicar** confere as versões, valida os dados, roda os testes e publica no npm e no PyPI.
 
 ## Configuração única (dono do repositório)
