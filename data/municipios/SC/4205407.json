@@ -1,0 +1,59 @@
+{
+  "$schema": "../../../schema/municipio.schema.json",
+  "ibge": 4205407,
+  "municipio": "Florianópolis",
+  "uf": "SC",
+  "feriados": [
+    {
+      "nome": "Emancipação política de Florianópolis",
+      "data": "03-23",
+      "fonte": {
+        "norma": "Lei Municipal nº 832, de 27 de junho de 1967, art. 2º",
+        "url": "https://www.normasbrasil.com.br/norma/lei-832-1967-florianopolis_174001.html",
+        "verificacao": "texto_da_lei",
+        "consultado_em": "2026-12-05"
+      }
+    },
+    {
+      "nome": "Sexta-feira Santa",
+      "pascoa": -2,
+      "fonte": {
+        "norma": "Lei Municipal nº 832, de 27 de junho de 1967, art. 2º",
+        "url": "https://www.normasbrasil.com.br/norma/lei-832-1967-florianopolis_174001.html",
+        "verificacao": "texto_da_lei",
+        "consultado_em": "2026-12-05"
+      }
+    },
+    {
+      "nome": "Corpus Christi",
+      "pascoa": 60,
+      "fonte": {
+        "norma": "Lei Municipal nº 832, de 27 de junho de 1967, art. 2º",
+        "url": "https://www.normasbrasil.com.br/norma/lei-832-1967-florianopolis_174001.html",
+        "verificacao": "texto_da_lei",
+        "consultado_em": "2026-12-05"
+      }
+    },
+    {
+      "nome": "Finados",
+      "data": "11-02",
+      "fonte": {
+        "norma": "Lei Municipal nº 832, de 27 de junho de 1967, art. 2º",
+        "url": "https://www.normasbrasil.com.br/norma/lei-832-1967-florianopolis_174001.html",
+        "verificacao": "texto_da_lei",
+        "consultado_em": "2026-12-05"
+      }
+    },
+    {
+      "nome": "Dia da Consciência Negra",
+      "data": "11-20",
+      "desde": 2009,
+      "fonte": {
+        "norma": "Lei Municipal nº 832/1967, art. 2º, alínea e, incluída pela Lei Municipal nº 8.046, de 17 de novembro de 2009",
+        "url": "https://www.normasbrasil.com.br/norma/lei-832-1967-florianopolis_174001.html",
+        "verificacao": "texto_da_lei",
+        "consultado_em": "2026-12-05"
+      }
+    }
+  ]
+}

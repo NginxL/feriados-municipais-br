@@ -1,0 +1,74 @@
+{
+  "$schema": "../../../schema/municipio.schema.json",
+  "ibge": 1302603,
+  "municipio": "Manaus",
+  "uf": "AM",
+  "feriados": [
+    {
+      "nome": "Carnaval",
+      "pascoa": -47,
+      "fonte": {
+        "norma": "Lei Municipal nº 448, de 11 de novembro de 1998",
+        "url": "https://www.edoc.ufam.edu.br/bitstream/123456789/9932/1/DOM-6002-31.01.2025-CAD-1-CALENDARIO-DE-FERIADOS-E-PONTOS-FACULTATIVOS.pdf",
+        "verificacao": "documento_oficial",
+        "consultado_em": "2026-12-05",
+        "observacao": "Citada no decreto de calendário de feriados de 2025, Diário Oficial do Município de Manaus nº 6.002, de 31/01/2025"
+      }
+    },
+    {
+      "nome": "Sexta-feira Santa",
+      "pascoa": -2,
+      "fonte": {
+        "norma": "Lei Municipal nº 1.001/2006",
+        "url": "https://www.edoc.ufam.edu.br/bitstream/123456789/9932/1/DOM-6002-31.01.2025-CAD-1-CALENDARIO-DE-FERIADOS-E-PONTOS-FACULTATIVOS.pdf",
+        "verificacao": "documento_oficial",
+        "consultado_em": "2026-12-05",
+        "observacao": "Citada no decreto de calendário de feriados de 2025, Diário Oficial do Município de Manaus nº 6.002, de 31/01/2025"
+      }
+    },
+    {
+      "nome": "Corpus Christi",
+      "pascoa": 60,
+      "fonte": {
+        "norma": "Lei Municipal nº 970, de 11 de maio de 2006",
+        "url": "https://www.edoc.ufam.edu.br/bitstream/123456789/9932/1/DOM-6002-31.01.2025-CAD-1-CALENDARIO-DE-FERIADOS-E-PONTOS-FACULTATIVOS.pdf",
+        "verificacao": "documento_oficial",
+        "consultado_em": "2026-12-05",
+        "observacao": "Citada no decreto de calendário de feriados de 2025, Diário Oficial do Município de Manaus nº 6.002, de 31/01/2025"
+      }
+    },
+    {
+      "nome": "Elevação do Amazonas à categoria de Província",
+      "data": "09-05",
+      "fonte": {
+        "norma": "Lei Orgânica do Município de Manaus, art. 437, inciso I",
+        "url": "https://www.edoc.ufam.edu.br/bitstream/123456789/9932/1/DOM-6002-31.01.2025-CAD-1-CALENDARIO-DE-FERIADOS-E-PONTOS-FACULTATIVOS.pdf",
+        "verificacao": "documento_oficial",
+        "consultado_em": "2026-12-05",
+        "observacao": "Citada no decreto de calendário de feriados de 2025, Diário Oficial do Município de Manaus nº 6.002, de 31/01/2025"
+      }
+    },
+    {
+      "nome": "Elevação de Manaus à categoria de Cidade",
+      "data": "10-24",
+      "fonte": {
+        "norma": "Lei Orgânica do Município de Manaus, art. 437, inciso II",
+        "url": "https://www.edoc.ufam.edu.br/bitstream/123456789/9932/1/DOM-6002-31.01.2025-CAD-1-CALENDARIO-DE-FERIADOS-E-PONTOS-FACULTATIVOS.pdf",
+        "verificacao": "documento_oficial",
+        "consultado_em": "2026-12-05",
+        "observacao": "Citada no decreto de calendário de feriados de 2025, Diário Oficial do Município de Manaus nº 6.002, de 31/01/2025"
+      }
+    },
+    {
+      "nome": "Nossa Senhora da Conceição",
+      "data": "12-08",
+      "fonte": {
+        "norma": "Lei Municipal nº 496, de 5 de outubro de 1999",
+        "url": "https://www.edoc.ufam.edu.br/bitstream/123456789/9932/1/DOM-6002-31.01.2025-CAD-1-CALENDARIO-DE-FERIADOS-E-PONTOS-FACULTATIVOS.pdf",
+        "verificacao": "documento_oficial",
+        "consultado_em": "2026-12-05",
+        "observacao": "Citada no decreto de calendário de feriados de 2025, Diário Oficial do Município de Manaus nº 6.002, de 31/01/2025"
+      }
+    }
+  ]
+}

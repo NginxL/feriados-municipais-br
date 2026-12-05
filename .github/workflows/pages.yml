@@ -19,6 +19,8 @@ concurrency:
 
 jobs:
   publicar:
+    # GitHub Pages é gratuito só em repositório público.
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
