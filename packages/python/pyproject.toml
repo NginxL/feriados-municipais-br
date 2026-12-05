@@ -7,7 +7,7 @@ name = "feriados-municipais-br"
 version = "0.1.0"
 description = "Feriados municipais do Brasil por código IBGE, com a lei de cada feriado como fonte. Calcula feriados e dias úteis."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = "MIT"
 keywords = ["feriados", "feriados municipais", "dias úteis", "brasil", "ibge", "holidays", "brazil", "business days"]
 classifiers = [
