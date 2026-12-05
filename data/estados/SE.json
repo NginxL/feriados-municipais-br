@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schema/estado.schema.json",
+  "uf": "SE",
+  "estado": "Sergipe",
+  "feriados": [
+    {
+      "nome": "Independência de Sergipe",
+      "data": "07-08",
+      "fonte": {
+        "norma": "Constituição do Estado de Sergipe, art. 269, com redação dada pela Emenda Constitucional nº 20, de 31 de maio de 2000",
+        "url": "https://web.archive.org/web/20180801190515id_/https://www.al.se.leg.br/arq_transparencia/arq_constituicao/constituicao_estadual_2017.pdf",
+        "verificacao": "texto_da_lei",
+        "consultado_em": "2026-12-05",
+        "observacao": "Texto oficial de 2017 consultado em cópia arquivada. A redação anterior do art. 269 também mencionava 24 de outubro; a EC nº 20/2000 manteve apenas 8 de julho."
+      }
+    }
+  ]
+}
