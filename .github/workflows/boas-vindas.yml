@@ -14,12 +14,12 @@ jobs:
   saudar:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/first-interaction@v1
+      - uses: actions/first-interaction@v3
         with:
-          repo-token: ${{ secrets.GITHUB_TOKEN }}
-          issue-message: |
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          issue_message: |
             Obrigado por abrir sua primeira issue aqui! 🎉
             Se for uma cidade nova, o caminho mais rápido é você mesmo abrir o PR seguindo o [guia de contribuição](https://github.com/phsa7/feriados-municipais-br/blob/main/CONTRIBUTING.md). Dá para fazer tudo pelo navegador.
-          pr-message: |
+          pr_message: |
             Obrigado pela sua primeira contribuição! 🎉
             A validação automática vai conferir o arquivo em instantes. Se algo falhar, a mensagem de erro explica o que ajustar. Assim que passar, alguém revisa a fonte e faz o merge.

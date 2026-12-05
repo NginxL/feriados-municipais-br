@@ -2,7 +2,7 @@
 
 > Arquivo gerado automaticamente por `node scripts/faltantes.mjs`. Não edite à mão.
 
-Cobertura: **5 de 5571** municípios (0.09%).
+Cobertura: **7 de 5571** municípios (0.13%).
 
 Quer ajudar? Escolha uma cidade, de preferência a sua, e siga o [guia de contribuição](CONTRIBUTING.md). Qualquer município do Brasil é bem-vindo, não só os listados abaixo.
 
@@ -12,7 +12,7 @@ Quer ajudar? Escolha uma cidade, de preferência a sua, e siga o [guia de contri
 |---|---|---|---|
 | AC | Rio Branco | 1200401 | [adicionar](https://github.com/phsa7/feriados-municipais-br/issues/new?template=adicionar-cidade.yml&title=%5BCidade%5D%20Rio%20Branco%20(AC)) |
 | AL | Maceió | 2704302 | [adicionar](https://github.com/phsa7/feriados-municipais-br/issues/new?template=adicionar-cidade.yml&title=%5BCidade%5D%20Macei%C3%B3%20(AL)) |
-| AM | Manaus | 1302603 | [adicionar](https://github.com/phsa7/feriados-municipais-br/issues/new?template=adicionar-cidade.yml&title=%5BCidade%5D%20Manaus%20(AM)) |
+| AM | Manaus | 1302603 | ✅ feito |
 | AP | Macapá | 1600303 | [adicionar](https://github.com/phsa7/feriados-municipais-br/issues/new?template=adicionar-cidade.yml&title=%5BCidade%5D%20Macap%C3%A1%20(AP)) |
 | BA | Salvador | 2927408 | [adicionar](https://github.com/phsa7/feriados-municipais-br/issues/new?template=adicionar-cidade.yml&title=%5BCidade%5D%20Salvador%20(BA)) |
 | CE | Fortaleza | 2304400 | ✅ feito |
@@ -33,7 +33,7 @@ Quer ajudar? Escolha uma cidade, de preferência a sua, e siga o [guia de contri
 | RO | Porto Velho | 1100205 | [adicionar](https://github.com/phsa7/feriados-municipais-br/issues/new?template=adicionar-cidade.yml&title=%5BCidade%5D%20Porto%20Velho%20(RO)) |
 | RR | Boa Vista | 1400100 | [adicionar](https://github.com/phsa7/feriados-municipais-br/issues/new?template=adicionar-cidade.yml&title=%5BCidade%5D%20Boa%20Vista%20(RR)) |
 | RS | Porto Alegre | 4314902 | ✅ feito |
-| SC | Florianópolis | 4205407 | [adicionar](https://github.com/phsa7/feriados-municipais-br/issues/new?template=adicionar-cidade.yml&title=%5BCidade%5D%20Florian%C3%B3polis%20(SC)) |
+| SC | Florianópolis | 4205407 | ✅ feito |
 | SE | Aracaju | 2800308 | [adicionar](https://github.com/phsa7/feriados-municipais-br/issues/new?template=adicionar-cidade.yml&title=%5BCidade%5D%20Aracaju%20(SE)) |
 | SP | São Paulo | 3550308 | ✅ feito |
 | TO | Palmas | 1721000 | [adicionar](https://github.com/phsa7/feriados-municipais-br/issues/new?template=adicionar-cidade.yml&title=%5BCidade%5D%20Palmas%20(TO)) |
@@ -44,7 +44,7 @@ Quer ajudar? Escolha uma cidade, de preferência a sua, e siga o [guia de contri
 |---|---|---|---|
 | AC | 0 | 22 | 0.0% |
 | AL | 0 | 102 | 0.0% |
-| AM | 0 | 62 | 0.0% |
+| AM | 1 | 62 | 1.6% |
 | AP | 0 | 16 | 0.0% |
 | BA | 0 | 417 | 0.0% |
 | CE | 1 | 184 | 0.5% |
@@ -65,7 +65,7 @@ Quer ajudar? Escolha uma cidade, de preferência a sua, e siga o [guia de contri
 | RO | 0 | 52 | 0.0% |
 | RR | 0 | 15 | 0.0% |
 | RS | 1 | 497 | 0.2% |
-| SC | 0 | 295 | 0.0% |
+| SC | 1 | 295 | 0.3% |
 | SE | 0 | 75 | 0.0% |
 | SP | 1 | 645 | 0.2% |
 | TO | 0 | 139 | 0.0% |
