@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/phsa7/feriados-municipais-br/schema/estado.schema.json",
+  "title": "Feriados estaduais de uma UF",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "uf",
+    "estado",
+    "feriados"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "uf": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "estado": {
+      "type": "string",
+      "description": "Nome da UF por extenso"
+    },
+    "feriados": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "municipio.schema.json#/$defs/feriado"
+      }
+    }
+  }
+}

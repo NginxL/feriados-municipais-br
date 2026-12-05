@@ -68,26 +68,49 @@ export function feriadosNacionais(ano) {
   }));
 }
 
+/** UFs que já têm feriados estaduais cadastrados. */
+export function estadosDisponiveis() {
+  return Object.keys(base.estados ?? {}).sort();
+}
+
+const expandir = (lista, ano, esfera) => {
+  const p = pascoa(ano);
+  return lista.filter((f) => vale(f, ano)).map((f) => ({
+    data: f.data ? `${ano}-${f.data}` : somarDias(p, f.pascoa), nome: f.nome, esfera, fonte: f.fonte,
+  })).sort((a, b) => a.data.localeCompare(b.data));
+};
+
+/** Feriados estaduais de um ano. Lança erro se a UF ainda não tiver dados (veja estadosDisponiveis()). */
+export function feriadosEstaduais(uf, ano) {
+  const e = base.estados?.[String(uf).toUpperCase()];
+  if (!e) throw new RangeError(`Ainda não temos os feriados estaduais de ${uf}. Contribua: https://github.com/phsa7/feriados-municipais-br`);
+  return expandir(e.feriados, ano, 'estadual');
+}
+
 /** Feriados municipais de um ano. Lança erro se o município ainda não tiver dados. */
 export function feriadosMunicipais(ibge, ano) {
   const m = municipio(ibge);
   if (!m) throw new RangeError(`Ainda não temos dados do município ${ibge}. Contribua: https://github.com/phsa7/feriados-municipais-br`);
-  const p = pascoa(ano);
-  return m.feriados.filter((f) => vale(f, ano)).map((f) => ({
-    data: f.data ? `${ano}-${f.data}` : somarDias(p, f.pascoa), nome: f.nome, esfera: 'municipal', fonte: f.fonte,
-  })).sort((a, b) => a.data.localeCompare(b.data));
+  return expandir(m.feriados, ano, 'municipal');
 }
 
 /**
- * Feriados nacionais e municipais de um ano, em ordem de data.
- * Se um feriado municipal cai no mesmo dia de um nacional, fica só o nacional.
- * Feriados estaduais ainda não estão incluídos.
+ * Feriados nacionais, estaduais e municipais de um ano, em ordem de data.
+ * Se dois caem no mesmo dia, fica o de esfera mais ampla (nacional > estadual > municipal).
+ * Os estaduais só entram se a UF do município já tiver dados (veja estadosDisponiveis()).
  */
 export function feriados(ibge, ano) {
-  const nac = feriadosNacionais(ano);
-  const datas = new Set(nac.map((f) => f.data));
-  return [...nac, ...feriadosMunicipais(ibge, ano).filter((f) => !datas.has(f.data))]
-    .sort((a, b) => a.data.localeCompare(b.data));
+  const mun = feriadosMunicipais(ibge, ano);
+  const uf = municipio(ibge).uf;
+  const est = base.estados?.[uf] ? feriadosEstaduais(uf, ano) : [];
+  const vistos = new Set();
+  const lista = [];
+  for (const f of [...feriadosNacionais(ano), ...est, ...mun]) {
+    if (vistos.has(f.data)) continue;
+    vistos.add(f.data);
+    lista.push(f);
+  }
+  return lista.sort((a, b) => a.data.localeCompare(b.data));
 }
 
 const cache = new Map();
@@ -97,13 +120,13 @@ function datasFeriado(ibge, ano) {
   return cache.get(chave);
 }
 
-/** true se a data é feriado nacional ou municipal no município. */
+/** true se a data é feriado nacional, estadual ou municipal no município. */
 export function ehFeriado(data, ibge) {
   const d = paraIso(data);
   return datasFeriado(ibge, Number(d.slice(0, 4))).has(d);
 }
 
-/** true se a data é de segunda a sexta e não é feriado nacional ou municipal. */
+/** true se a data é de segunda a sexta e não é feriado nacional, estadual ou municipal. */
 export function ehDiaUtil(data, ibge) {
   const d = paraIso(data);
   const s = diaDaSemana(d);

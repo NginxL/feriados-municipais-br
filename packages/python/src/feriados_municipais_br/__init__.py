@@ -16,6 +16,8 @@ __all__ = [
     "municipio",
     "municipios_disponiveis",
     "feriados_nacionais",
+    "feriados_estaduais",
+    "estados_disponiveis",
     "feriados_municipais",
     "feriados",
     "eh_feriado",
@@ -54,7 +56,7 @@ class MunicipioSemDados(LookupError):
 class Feriado:
     data: date
     nome: str
-    esfera: str  # "nacional" ou "municipal"
+    esfera: str  # "nacional", "estadual" ou "municipal"
     fonte: Dict[str, str] = field(default_factory=dict, compare=False, hash=False)
 
 
@@ -104,6 +106,37 @@ def feriados_nacionais(ano: int) -> List[Feriado]:
     ]
 
 
+def _expandir(lista: List[Dict[str, Any]], ano: int, esfera: str) -> List[Feriado]:
+    p = pascoa(ano)
+    saida = []
+    for f in lista:
+        if not _vale(f.get("desde"), f.get("ate"), ano):
+            continue
+        if "data" in f:
+            mes, dia = (int(x) for x in f["data"].split("-"))
+            d = date(ano, mes, dia)
+        else:
+            d = p + timedelta(days=f["pascoa"])
+        saida.append(Feriado(d, f["nome"], esfera, f["fonte"]))
+    return sorted(saida, key=lambda x: x.data)
+
+
+def estados_disponiveis() -> List[str]:
+    """UFs que já têm feriados estaduais cadastrados."""
+    return sorted(_BASE.get("estados", {}).keys())
+
+
+def feriados_estaduais(uf: str, ano: int) -> List[Feriado]:
+    """Feriados estaduais do ano. Lança MunicipioSemDados se a UF ainda não tiver dados."""
+    e = _BASE.get("estados", {}).get(str(uf).upper())
+    if e is None:
+        raise MunicipioSemDados(
+            f"Ainda não temos os feriados estaduais de {uf}. "
+            "Contribua: https://github.com/phsa7/feriados-municipais-br"
+        )
+    return _expandir(e["feriados"], ano, "estadual")
+
+
 def feriados_municipais(ibge: Union[int, str], ano: int) -> List[Feriado]:
     """Feriados municipais do ano. Lança MunicipioSemDados se o município ainda não tiver dados."""
     m = municipio(ibge)
@@ -112,30 +145,26 @@ def feriados_municipais(ibge: Union[int, str], ano: int) -> List[Feriado]:
             f"Ainda não temos dados do município {ibge}. "
             "Contribua: https://github.com/phsa7/feriados-municipais-br"
         )
-    p = pascoa(ano)
-    lista = []
-    for f in m["feriados"]:
-        if not _vale(f.get("desde"), f.get("ate"), ano):
-            continue
-        if "data" in f:
-            mes, dia = (int(x) for x in f["data"].split("-"))
-            d = date(ano, mes, dia)
-        else:
-            d = p + timedelta(days=f["pascoa"])
-        lista.append(Feriado(d, f["nome"], "municipal", f["fonte"]))
-    return sorted(lista, key=lambda x: x.data)
+    return _expandir(m["feriados"], ano, "municipal")
 
 
 def feriados(ibge: Union[int, str], ano: int) -> List[Feriado]:
-    """Feriados nacionais e municipais do ano, em ordem de data.
+    """Feriados nacionais, estaduais e municipais do ano, em ordem de data.
 
-    Se um feriado municipal cai no mesmo dia de um nacional, fica só o nacional.
-    Feriados estaduais ainda não estão incluídos.
+    Se dois caem no mesmo dia, fica o de esfera mais ampla (nacional > estadual > municipal).
+    Os estaduais só entram se a UF do município já tiver dados (veja estados_disponiveis()).
     """
-    nac = feriados_nacionais(ano)
-    datas = {f.data for f in nac}
-    mun = [f for f in feriados_municipais(ibge, ano) if f.data not in datas]
-    return sorted(nac + mun, key=lambda x: x.data)
+    mun = feriados_municipais(ibge, ano)
+    uf = municipio(ibge)["uf"]
+    est = feriados_estaduais(uf, ano) if uf in _BASE.get("estados", {}) else []
+    vistos = set()
+    lista = []
+    for f in feriados_nacionais(ano) + est + mun:
+        if f.data in vistos:
+            continue
+        vistos.add(f.data)
+        lista.append(f)
+    return sorted(lista, key=lambda x: x.data)
 
 
 @lru_cache(maxsize=1024)
@@ -149,7 +178,7 @@ def eh_feriado(data: Data, ibge: Union[int, str]) -> bool:
 
 
 def eh_dia_util(data: Data, ibge: Union[int, str]) -> bool:
-    """True se a data é de segunda a sexta e não é feriado nacional ou municipal."""
+    """True se a data é de segunda a sexta e não é feriado nacional, estadual ou municipal."""
     d = _data(data)
     return d.weekday() < 5 and not eh_feriado(d, ibge)
 

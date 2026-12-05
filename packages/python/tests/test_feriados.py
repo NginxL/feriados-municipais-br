@@ -5,6 +5,8 @@ import pytest
 from feriados_municipais_br import (
     MunicipioSemDados,
     dias_uteis,
+    estados_disponiveis,
+    feriados_estaduais,
     eh_dia_util,
     eh_feriado,
     feriados,
@@ -59,3 +61,14 @@ def test_municipio_sem_dados():
     with pytest.raises(MunicipioSemDados):
         feriados(1100205, 2026)
     assert len(municipios_disponiveis()) >= 1
+
+
+def test_estaduais():
+    assert "SP" in estados_disponiveis()
+    assert [f.data for f in feriados_estaduais("SP", 2026)] == [date(2026, 7, 9)]
+    f = next(x for x in feriados(SAO_PAULO, 2026) if x.data == date(2026, 7, 9))
+    assert f.esfera == "estadual"
+    assert not eh_dia_util("2026-07-09", SAO_PAULO)
+    assert len(feriados(1302603, 2026)) > 0
+    with pytest.raises(MunicipioSemDados):
+        feriados_estaduais("AM", 2026)

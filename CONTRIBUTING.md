@@ -71,6 +71,10 @@ Obrigado por ajudar! O objetivo é ter os feriados municipais de todos os 5.571 
 - A Lei Federal nº 9.093/1995 permite até 4 feriados religiosos municipais, incluindo a Sexta-feira Santa. Se a sua cidade tiver mais que isso, confira se algum não é ponto facultativo.
 - Feriados únicos (ex.: um centenário) entram com `desde` e `ate` no mesmo ano.
 
+## Feriados estaduais
+
+Cada UF tem um arquivo `data/estados/UF.json` (ex.: [`data/estados/SP.json`](data/estados/SP.json)), no mesmo formato dos municípios, trocando `ibge` e `municipio` por `uf` e `estado` (nome por extenso). Normalmente é a data magna do estado, definida em lei estadual. A fonte ideal é o site da Assembleia Legislativa (`.leg.br` ou `al.XX.gov.br`).
+
 ## Outras formas de ajudar
 
 - **Melhorar uma fonte.** Feriados com `verificacao: "secundaria"` ou `"documento_oficial"` precisam de um link para o texto da lei. Trocar por `texto_da_lei` é uma ótima primeira contribuição.

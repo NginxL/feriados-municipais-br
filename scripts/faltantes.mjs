@@ -1,7 +1,7 @@
 // Gera a lista de municípios que ainda faltam: capitais e cobertura por UF.
 // Uso: node scripts/faltantes.mjs [saida.html]   (padrão: dist/faltantes/index.html)
 // Publicado no GitHub Pages pelo workflow "API estática"; não é commitado no main.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { ROOT, lerMunicipiosIbge, listarArquivos } from './lib.mjs';
 
@@ -36,7 +36,11 @@ table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border-bottom:1px 
 for (const m of capitais) {
   html += `<tr><td>${m.uf}</td><td>${esc(m.nome)}</td><td>${m.codigo}</td><td>${feitos.has(m.codigo) ? '✅ feito' : 'falta'}</td></tr>\n`;
 }
-html += `</table>\n<h2>Por estado</h2>\n<table><tr><th>UF</th><th>Com dados</th><th>Total</th><th>Cobertura</th></tr>\n`;
+const dirEst = join(ROOT, 'data', 'estados');
+const estFeitos = new Set(existsSync(dirEst) ? readdirSync(dirEst).map((n) => n.slice(0, 2)) : []);
+html += `</table>\n<h2>Feriados estaduais</h2>\n<p>${estFeitos.size} de 27 UFs com dados. Veja as <a href="${REPO}/issues?q=is%3Aissue+is%3Aopen+label%3A%22feriado+estadual%22">issues por estado</a>.</p>\n<table><tr><th>UF</th><th>Situação</th></tr>\n`;
+for (const uf of Object.keys(porUf).sort()) html += `<tr><td>${uf}</td><td>${estFeitos.has(uf) ? '✅ feito' : 'falta'}</td></tr>\n`;
+html += `</table>\n<h2>Municípios por estado</h2>\n<table><tr><th>UF</th><th>Com dados</th><th>Total</th><th>Cobertura</th></tr>\n`;
 for (const uf of Object.keys(porUf).sort()) {
   const { total, feitos: f } = porUf[uf];
   html += `<tr><td>${uf}</td><td>${f}</td><td>${total}</td><td>${pct(f, total)}%</td></tr>\n`;

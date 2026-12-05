@@ -1,0 +1,27 @@
+name: Adicionar feriado estadual
+description: Informe os feriados estaduais de uma UF, com a lei estadual que os institui.
+title: "[Estado] UF"
+labels: ["feriado estadual", "good first issue"]
+body:
+  - type: input
+    id: uf
+    attributes:
+      label: UF
+      placeholder: "Ex.: RS"
+    validations:
+      required: true
+  - type: textarea
+    id: feriados
+    attributes:
+      label: Feriados estaduais
+      description: Um por linha, com data e nome.
+      placeholder: "20/09 - Revolução Farroupilha"
+    validations:
+      required: true
+  - type: textarea
+    id: fontes
+    attributes:
+      label: Lei(s) estadual(is) e link(s)
+      description: Número da lei e link para o texto, de preferência no site da Assembleia Legislativa.
+    validations:
+      required: true
